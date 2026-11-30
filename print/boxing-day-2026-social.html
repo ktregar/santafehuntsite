@@ -19,16 +19,22 @@ html, body { margin: 0; padding: 0; background: var(--sfh-cream); }
   background: var(--sfh-cream);
   font-variant-numeric: lining-nums;
 }
-.frame { position: absolute; inset: 22px; border: 3px solid var(--sfh-gold-400); }
+.frame { position: absolute; inset: 14px; border: 8px solid #9e1b22; }
+.frame2 { position: absolute; inset: 28px; border: 2px solid var(--sfh-gold-400); }
+.holly { position: absolute; width: 150px; height: 120px; z-index: 3; }
+.holly.tl { left: 18px; top: 18px; }
+.holly.tr { right: 18px; top: 18px; transform: scaleX(-1); }
+.flakes { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hsprig { display: inline-block; width: 64px; height: 52px; vertical-align: middle; margin: 0 14px; }
 .photo {
   position: absolute; left: 52px; top: 52px; width: 976px; height: 360px;
   border: 2px solid var(--sfh-navy-900); overflow: hidden;
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 64%; display: block; }
 .splash {
   position: absolute; left: 52px; top: 412px; width: 976px; height: 80px;
-  background: var(--sfh-navy-900);
-  border-top: 4px solid var(--sfh-gold-400);
+  background: #1d4a2f;
+  border-top: 4px solid var(--sfh-gold-400); border-bottom: 4px solid #9e1b22;
   display: flex; align-items: center; justify-content: center; gap: 24px;
 }
 .splash-day {
@@ -43,7 +49,7 @@ html, body { margin: 0; padding: 0; background: var(--sfh-cream); }
 .text { position: absolute; left: 52px; right: 52px; top: 512px; text-align: center; }
 .eyebrow {
   font-family: var(--font-sans); font-weight: 700; font-size: 19px;
-  letter-spacing: 0.24em; color: var(--sfh-navy-500); text-transform: uppercase;
+  letter-spacing: 0.24em; color: #9e1b22; text-transform: uppercase;
 }
 h1 {
   margin: 8px 0 0; font-family: 'Libre Caslon Text', Georgia, serif;
@@ -53,13 +59,13 @@ h1 {
 .sub {
   margin-top: 6px; font-family: 'Libre Caslon Text', Georgia, serif; font-size: 28px; color: #4a4339;
 }
-.rule { width: 140px; height: 3px; background: var(--sfh-gold-400); margin: 16px auto 0; }
+.rule { width: 140px; height: 3px; background: #1d4a2f; margin: 16px auto 0; }
 .order { margin-top: 20px; display: flex; justify-content: center; gap: 0; }
 .step { width: 250px; padding: 0 10px; }
-.step + .step { border-left: 1px solid var(--sfh-gold-400); }
+.step + .step { border-left: 2px solid #9e1b22; }
 .step-time {
   font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 700; font-size: 30px;
-  color: var(--sfh-navy-900);
+  color: #1d4a2f;
 }
 .step-what {
   margin-top: 4px; font-family: var(--font-sans); font-weight: 600; font-size: 20px;
@@ -69,24 +75,33 @@ h1 {
   margin-top: 16px; font-family: var(--font-sans); font-weight: 300; font-size: 24px;
   line-height: 1.38; color: #3a352e;
 }
-.footer-rule { position: absolute; left: 52px; right: 52px; top: 910px; height: 2px; background: var(--sfh-gold-400); }
+.footer-rule { position: absolute; left: 52px; right: 52px; top: 910px; height: 2px; background: #9e1b22; }
 .logo { position: absolute; left: 46px; top: 914px; width: 150px; height: 134px; object-fit: contain; }
 .cta { position: absolute; right: 58px; top: 944px; text-align: right; }
 .cta-label {
   font-family: var(--font-sans); font-weight: 700; font-size: 17px; letter-spacing: 0.24em;
-  color: var(--sfh-gold-600); text-transform: uppercase;
+  color: #9e1b22; text-transform: uppercase;
 }
 .cta-url { margin-top: 8px; font-family: var(--font-sans); font-weight: 700; font-size: 29px; color: var(--sfh-navy-900); }
 </style>
 </head>
 <body>
 <div class="card">
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="leaf"><path d="M0,0 C8,-10 6,-16 16,-14 C14,-6 22,-4 26,-8 C30,0 24,4 30,10 C22,10 22,16 14,14 C14,6 6,6 0,0 Z" fill="#1d4a2f" stroke="#123420" stroke-width="1.2"/><path d="M2,1 L26,0" stroke="#3f7a4f" stroke-width="1.2" fill="none"/></g>
+  <g id="sprig"><use href="#leaf" transform="translate(30,26) rotate(-150)"/><use href="#leaf" transform="translate(34,26) rotate(-30)"/><circle cx="30" cy="30" r="6" fill="#b3202a"/><circle cx="38" cy="32" r="5.5" fill="#c8303a"/><circle cx="33" cy="37" r="5.5" fill="#9e1b22"/><circle cx="28" cy="28" r="1.6" fill="#fff" opacity=".7"/></g>
+  <g id="corner"><use href="#leaf" transform="translate(40,40) rotate(-10) scale(2)"/><use href="#leaf" transform="translate(40,40) rotate(70) scale(1.9)"/><use href="#leaf" transform="translate(40,40) rotate(30) scale(1.6)"/><circle cx="42" cy="42" r="10" fill="#b3202a"/><circle cx="56" cy="44" r="9" fill="#c8303a"/><circle cx="47" cy="56" r="9" fill="#9e1b22"/><circle cx="39" cy="38" r="2.5" fill="#fff" opacity=".7"/><circle cx="53" cy="41" r="2.2" fill="#fff" opacity=".7"/></g>
+</defs></svg>
   <div class="frame"></div>
-  <div class="photo"><img src="../netlify-site/assets/photos/opening-2026-field.jpg" alt=""></div>
+  <div class="frame2"></div>
+  <svg class="holly tl" viewBox="0 0 150 120"><use href="#corner"/></svg>
+  <svg class="holly tr" viewBox="0 0 150 120"><use href="#corner"/></svg>
+  <div class="photo"><img src="../netlify-site/assets/photos/winter-meet-snow-pines.jpg" alt=""></div>
+  <svg class="flakes" viewBox="0 0 1080 1080"><circle cx="387" cy="133" r="2.7" fill="#fff" opacity="0.52"/><circle cx="896" cy="330" r="1.8" fill="#fff" opacity="0.76"/><circle cx="987" cy="315" r="2.1" fill="#fff" opacity="0.54"/><circle cx="484" cy="91" r="2.2" fill="#fff" opacity="0.75"/><circle cx="116" cy="345" r="1.9" fill="#fff" opacity="0.60"/><circle cx="698" cy="354" r="4.3" fill="#fff" opacity="0.76"/><circle cx="462" cy="81" r="4.4" fill="#fff" opacity="0.52"/><circle cx="935" cy="124" r="2.4" fill="#fff" opacity="0.56"/><circle cx="176" cy="348" r="2.4" fill="#fff" opacity="0.87"/><circle cx="241" cy="108" r="3.2" fill="#fff" opacity="0.79"/><circle cx="437" cy="105" r="3.1" fill="#fff" opacity="0.53"/><circle cx="117" cy="372" r="2.1" fill="#fff" opacity="0.81"/><circle cx="493" cy="216" r="2.9" fill="#fff" opacity="0.92"/><circle cx="426" cy="209" r="2.2" fill="#fff" opacity="0.58"/><circle cx="854" cy="180" r="1.7" fill="#fff" opacity="0.64"/><circle cx="562" cy="231" r="3.7" fill="#fff" opacity="0.63"/><circle cx="130" cy="116" r="3.0" fill="#fff" opacity="0.57"/><circle cx="406" cy="133" r="4.3" fill="#fff" opacity="0.69"/><circle cx="740" cy="95" r="3.8" fill="#fff" opacity="0.76"/><circle cx="952" cy="216" r="2.5" fill="#fff" opacity="0.66"/><circle cx="564" cy="352" r="3.9" fill="#fff" opacity="0.53"/><circle cx="151" cy="194" r="2.9" fill="#fff" opacity="0.80"/><circle cx="118" cy="214" r="3.4" fill="#fff" opacity="0.95"/><circle cx="897" cy="284" r="2.4" fill="#fff" opacity="0.67"/><circle cx="740" cy="233" r="1.6" fill="#fff" opacity="0.71"/><circle cx="228" cy="368" r="1.9" fill="#fff" opacity="0.53"/><circle cx="842" cy="203" r="1.9" fill="#fff" opacity="0.61"/><circle cx="456" cy="310" r="1.7" fill="#fff" opacity="0.70"/><circle cx="618" cy="198" r="4.2" fill="#fff" opacity="0.87"/><circle cx="940" cy="337" r="2.3" fill="#fff" opacity="0.69"/><circle cx="423" cy="405" r="4.2" fill="#fff" opacity="0.93"/><circle cx="210" cy="98" r="2.0" fill="#fff" opacity="0.60"/><circle cx="294" cy="62" r="3.0" fill="#fff" opacity="0.77"/><circle cx="325" cy="200" r="1.5" fill="#fff" opacity="0.69"/><circle cx="434" cy="368" r="3.2" fill="#fff" opacity="0.93"/><circle cx="763" cy="319" r="4.4" fill="#fff" opacity="0.79"/><circle cx="813" cy="83" r="2.9" fill="#fff" opacity="0.89"/><circle cx="951" cy="404" r="3.9" fill="#fff" opacity="0.68"/><circle cx="464" cy="257" r="1.8" fill="#fff" opacity="0.79"/><circle cx="119" cy="153" r="1.7" fill="#fff" opacity="0.59"/><circle cx="222" cy="112" r="2.5" fill="#fff" opacity="0.52"/><circle cx="56" cy="346" r="2.0" fill="#fff" opacity="0.55"/><circle cx="428" cy="370" r="1.6" fill="#fff" opacity="0.89"/><circle cx="684" cy="248" r="1.9" fill="#fff" opacity="0.61"/><circle cx="411" cy="364" r="2.6" fill="#fff" opacity="0.56"/><circle cx="925" cy="305" r="4.5" fill="#fff" opacity="0.71"/><circle cx="551" cy="215" r="1.8" fill="#fff" opacity="0.55"/><circle cx="406" cy="191" r="2.9" fill="#fff" opacity="0.81"/><circle cx="584" cy="67" r="2.1" fill="#fff" opacity="0.93"/><circle cx="426" cy="131" r="3.6" fill="#fff" opacity="0.91"/><circle cx="832" cy="326" r="2.4" fill="#fff" opacity="0.79"/><circle cx="149" cy="189" r="3.1" fill="#fff" opacity="0.91"/><circle cx="420" cy="170" r="3.1" fill="#fff" opacity="0.85"/><circle cx="393" cy="381" r="2.2" fill="#fff" opacity="0.87"/><circle cx="832" cy="155" r="3.9" fill="#fff" opacity="0.87"/><circle cx="813" cy="172" r="2.1" fill="#fff" opacity="0.72"/><circle cx="804" cy="70" r="4.5" fill="#fff" opacity="0.86"/><circle cx="539" cy="188" r="2.1" fill="#fff" opacity="0.77"/><circle cx="408" cy="284" r="3.9" fill="#fff" opacity="0.83"/><circle cx="413" cy="242" r="1.7" fill="#fff" opacity="0.55"/><circle cx="537" cy="156" r="2.5" fill="#fff" opacity="0.72"/><circle cx="977" cy="368" r="4.0" fill="#fff" opacity="0.72"/><circle cx="724" cy="232" r="3.9" fill="#fff" opacity="0.54"/><circle cx="732" cy="117" r="4.2" fill="#fff" opacity="0.85"/><circle cx="824" cy="158" r="2.9" fill="#fff" opacity="0.58"/><circle cx="864" cy="381" r="2.5" fill="#fff" opacity="0.86"/><circle cx="795" cy="258" r="2.9" fill="#fff" opacity="0.83"/><circle cx="142" cy="137" r="2.0" fill="#fff" opacity="0.56"/><circle cx="210" cy="358" r="4.2" fill="#fff" opacity="0.86"/><circle cx="205" cy="369" r="4.0" fill="#fff" opacity="0.94"/><circle cx="729" cy="235" r="2.0" fill="#fff" opacity="0.75"/><circle cx="77" cy="63" r="3.9" fill="#fff" opacity="0.83"/><circle cx="161" cy="325" r="3.7" fill="#fff" opacity="0.56"/><circle cx="948" cy="155" r="4.0" fill="#fff" opacity="0.59"/><circle cx="313" cy="164" r="2.4" fill="#fff" opacity="0.61"/><circle cx="656" cy="222" r="2.3" fill="#fff" opacity="0.69"/><circle cx="190" cy="87" r="4.2" fill="#fff" opacity="0.66"/><circle cx="525" cy="395" r="3.3" fill="#fff" opacity="0.91"/><circle cx="486" cy="312" r="1.9" fill="#fff" opacity="0.57"/><circle cx="578" cy="65" r="4.1" fill="#fff" opacity="0.85"/><circle cx="679" cy="58" r="3.8" fill="#fff" opacity="0.57"/><circle cx="200" cy="298" r="3.4" fill="#fff" opacity="0.55"/><circle cx="119" cy="222" r="3.5" fill="#fff" opacity="0.74"/><circle cx="550" cy="110" r="4.1" fill="#fff" opacity="0.53"/><circle cx="251" cy="197" r="1.6" fill="#fff" opacity="0.54"/><circle cx="519" cy="343" r="1.6" fill="#fff" opacity="0.90"/><circle cx="120" cy="282" r="2.5" fill="#fff" opacity="0.94"/><circle cx="676" cy="318" r="2.1" fill="#fff" opacity="0.62"/><circle cx="576" cy="329" r="3.9" fill="#fff" opacity="0.73"/><circle cx="309" cy="323" r="4.1" fill="#fff" opacity="0.92"/></svg>
   <div class="splash"><span class="splash-day">Saturday</span><span class="splash-dot"></span><span class="splash-date">December 26, 2026</span></div>
   <div class="text">
-    <div class="eyebrow">A Holiday Tradition · Come Ride With Us</div>
-    <h1>Boxing Day Hunt</h1>
+    <div class="eyebrow">Season&rsquo;s Greetings · A Holiday Tradition</div>
+    <h1><svg class="hsprig" viewBox="0 0 64 52"><use href="#sprig"/></svg>Boxing Day Hunt<svg class="hsprig" viewBox="0 0 64 52" style="transform:scaleX(-1)"><use href="#sprig"/></svg></h1>
     <div class="sub">Garner Ranch · Mountain Center</div>
     <div class="rule"></div>
     <div class="order">
@@ -96,7 +111,7 @@ h1 {
     </div>
     <div class="details">
       Visitors welcome to cap · Braids encouraged<br>
-      Register in advance to ride as our guest
+      Ride out with us between the holidays!
     </div>
   </div>
   <div class="footer-rule"></div>
