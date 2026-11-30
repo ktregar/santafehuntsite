@@ -14,8 +14,6 @@ function SectionEyebrow({ label, gold }) {
 
 function EventList() {
   const events = [
-    { date: 'Nov 14',  day: 'Sat', title: 'Opening Hunt',            location: 'Garner Ranch',            tag: 'Past · The Formal Season Is Underway', past: true },
-    { date: 'Nov 28',  day: 'Sat', title: 'Thanksgiving Hunt',       location: 'Garner Ranch',            tag: 'Special Hunt' },
     { date: 'Dec 26',  day: 'Sat', title: 'Boxing Day Hunt',         location: 'Garner Ranch',            tag: 'Special Hunt' },
   ];
   return (
