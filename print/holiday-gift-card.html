@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Holiday Gift Card | Santa Fe Hunt</title>
+<!--
+  Printable holiday gift card (US Letter). Filled in from the URL, e.g.
+  holiday-gift-card.html?gift=collar&to=Grandma%20Ruth&from=Jane&msg=Merry%20Christmas!
+  gift = sponsor-1 | sponsor-3 | sponsor-6 | sponsor-12 | collar | coop | coop-collar
+  Render a PDF with:  powershell -File print\make-gift-card.ps1 -Gift collar -To "Grandma Ruth" -From "Jane" -Message "Merry Christmas!"
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital@0;1&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@page { size: 8.5in 11in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { width: 8.5in; height: 11in; background: #faf6ee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { position: relative; width: 8.5in; height: 11in; padding: 0.4in; }
+.frame-red { position: absolute; inset: 0.4in; border: 10px solid #9e1b22; }
+.frame-gold { position: absolute; inset: calc(0.4in + 18px); border: 1.5px solid #c08a2a; }
+
+.holly { position: absolute; width: 92px; height: 60px; }
+.holly.tl { top: calc(0.4in + 6px); left: calc(0.4in + 6px); transform: rotate(-30deg); }
+.holly.tr { top: calc(0.4in + 6px); right: calc(0.4in + 6px); transform: rotate(30deg) scaleX(-1); }
+.holly.bl { bottom: calc(0.4in + 6px); left: calc(0.4in + 6px); transform: rotate(30deg) scaleY(-1); }
+.holly.br { bottom: calc(0.4in + 6px); right: calc(0.4in + 6px); transform: rotate(-30deg) scale(-1,-1); }
+
+.content {
+  position: absolute; inset: calc(0.4in + 40px) calc(0.4in + 56px);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.logo { width: 92px; height: 92px; object-fit: contain; margin-top: 8px; }
+.eyebrow {
+  font-family: 'Montserrat', Arial, sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.32em; text-transform: uppercase; color: #9e1b22; margin: 14px 0 6px;
+}
+.to {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 54px;
+  line-height: 1.05; color: #0a1d39; margin: 0;
+}
+.rule { display: flex; align-items: center; gap: 12px; margin: 16px 0 14px; }
+.rule span { width: 70px; height: 1px; background: #c08a2a; }
+.rule i { width: 7px; height: 7px; background: #1d4a2f; transform: rotate(45deg); }
+.lead { font-family: 'EB Garamond', Georgia, serif; font-size: 18px; color: #3a3a3a; margin: 0 0 6px; }
+.gift-title {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 34px;
+  color: #1d4a2f; margin: 0 0 18px; line-height: 1.15;
+}
+.photo { width: 100%; height: 3.1in; object-fit: cover; border: 1px solid #c08a2a; padding: 5px; background: #fff; }
+.desc { font-family: 'EB Garamond', Georgia, serif; font-size: 16.5px; line-height: 1.6; color: #3a3a3a; margin: 18px 12px 0; }
+.message {
+  font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.55;
+  color: #0a1d39; margin: 20px 20px 0; white-space: pre-line;
+}
+.from { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 24px; color: #0a1d39; margin: 12px 0 0; }
+.spacer { flex: 1; }
+.footer {
+  font-family: 'Montserrat', Arial, sans-serif; font-size: 9.5px; font-weight: 500;
+  letter-spacing: 0.26em; text-transform: uppercase; color: #7a715b; margin-bottom: 6px;
+}
+.footer b { color: #9e1b22; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="holly" viewBox="0 0 44 28">
+    <path d="M22 16 C14 4, 4 6, 1 10 C5 11, 6 14, 4 17 C9 16, 12 19, 12 22 C16 19, 19 19, 22 16 Z" fill="#2f6b45"/>
+    <path d="M22 16 C30 4, 40 6, 43 10 C39 11, 38 14, 40 17 C35 16, 32 19, 32 22 C28 19, 25 19, 22 16 Z" fill="#1d4a2f"/>
+    <circle cx="19" cy="17" r="3.2" fill="#c8202b"/><circle cx="25" cy="17" r="3.2" fill="#c8202b"/><circle cx="22" cy="21.5" r="3.2" fill="#c8202b"/>
+  </symbol>
+</svg>
+
+<div class="page">
+  <div class="frame-red"></div>
+  <div class="frame-gold"></div>
+  <svg class="holly tl"><use href="#holly"/></svg>
+  <svg class="holly tr"><use href="#holly"/></svg>
+  <svg class="holly bl"><use href="#holly"/></svg>
+  <svg class="holly br"><use href="#holly"/></svg>
+
+  <div class="content">
+    <img class="logo" src="logo-transparent.png" alt="Santa Fe Hunt">
+    <div class="eyebrow">A Holiday Gift For</div>
+    <h1 class="to" id="to">Recipient Name</h1>
+    <div class="rule"><span></span><i></i><span></span></div>
+    <p class="lead">A gift has been made in your honor to the Santa Fe Hunt:</p>
+    <h2 class="gift-title" id="giftTitle">Gift</h2>
+    <img class="photo" id="photo" src="" alt="">
+    <p class="desc" id="desc"></p>
+    <p class="message" id="msg"></p>
+    <p class="from" id="from"></p>
+    <div class="spacer"></div>
+    <div class="footer"><b>Santa Fe Hunt</b> &nbsp;·&nbsp; Est. 1969 &nbsp;·&nbsp; santafehunt.com &nbsp;·&nbsp; <b>Happy Holidays</b></div>
+  </div>
+</div>
+
+<script>
+var P = '../netlify-site/assets/photos/';
+var GIFTS = {
+  'sponsor-1':  { title: 'One Month of Hound Sponsorship', photo: 'hound-walk-kingsway.jpg', pos: 'center 25%',
+                  desc: 'Your sponsorship helps keep our pack fed, healthy and fit for the field for a month, covering feed, veterinary care and kennel upkeep.' },
+  'sponsor-3':  { title: 'Three Months of Hound Sponsorship', photo: 'hound-walk-kingsway.jpg', pos: 'center 25%',
+                  desc: 'Your sponsorship helps keep our pack fed, healthy and fit for the field for three months, covering feed, veterinary care and kennel upkeep.' },
+  'sponsor-6':  { title: 'Six Months of Hound Sponsorship', photo: 'hound-walk-kingsway.jpg', pos: 'center 25%',
+                  desc: 'Your sponsorship helps keep our pack fed, healthy and fit for the field for half a year, covering feed, veterinary care and kennel upkeep.' },
+  'sponsor-12': { title: 'A Year of Hound Sponsorship', photo: 'blessing-of-hounds.jpg', pos: 'center 60%',
+                  desc: 'Your sponsorship helps keep our pack fed, healthy and fit for the field for a full year, covering feed, veterinary care and kennel upkeep.' },
+  'collar':     { title: 'A GPS Collar for a Hound', photo: 'hound-walk-2.jpg', pos: 'center 62%',
+                  desc: 'A GPS tracking collar now goes out with one of our hounds. It helps staff find hounds quickly and keep them safe near roads, and it is credited in your name on our website.' },
+  'coop':       { title: 'A Named Coop at Costo Ranch', photo: 'costo-coops-placed.jpg', pos: 'center 55%',
+                  desc: 'One of the new coops at Costo now carries your name, with a small plaque on the coop and a named spot on our map of the country, so the whole field will know it.' },
+  'coop-collar':{ title: 'A Named Coop and a Hound’s GPS Collar', photo: 'costo-coops-placed.jpg', pos: 'center 55%',
+                  desc: 'One of the new coops at Costo now carries your name, with a plaque and a named spot on our map, and a GPS tracking collar goes out with one of our hounds to keep them safe.' }
+};
+var q = new URLSearchParams(location.search);
+var g = GIFTS[q.get('gift')] || GIFTS['collar'];
+document.getElementById('to').textContent = q.get('to') || 'Recipient Name';
+document.getElementById('giftTitle').textContent = q.get('title') || g.title;
+var img = document.getElementById('photo');
+img.src = P + g.photo; img.style.objectPosition = g.pos; img.alt = g.title;
+document.getElementById('desc').textContent = g.desc;
+var msg = q.get('msg');
+document.getElementById('msg').textContent = msg ? '“' + msg + '”' : '';
+var from = q.get('from');
+document.getElementById('from').textContent = from ? 'With love from ' + from : '';
+if (q.get('fromline')) document.getElementById('from').textContent = q.get('fromline');
+</script>
+</body>
+</html>

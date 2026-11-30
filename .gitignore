@@ -23,3 +23,6 @@ Thumbs.db
 # Print cards: the HTML source is tracked; the PDF/PNG exports are rebuilt with print/render.ps1
 print/*.pdf
 print/*-card-*.png
+
+# Filled-in holiday gift cards hold donors' names; only the template is tracked
+print/gift-cards/
