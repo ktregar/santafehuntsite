@@ -117,6 +117,17 @@ body { margin: 0; background: var(--sfh-cream); }
 .btn-secondary:hover { background: var(--sfh-navy-900); color: var(--sfh-cream); }
 .fine { font-family: var(--font-sans); font-size: 12px; color: var(--fg-3); margin: 14px 0 0; max-width: 72ch; line-height: 1.6; }
 
+/* ── Amazon picks ── */
+.picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 20px; }
+.pick-group { background: var(--sfh-parchment); padding: 26px 28px 18px; }
+.pick-group h3 { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--sfh-navy-900); margin: 0 0 10px; }
+.pick { display: block; text-decoration: none; padding: 12px 0; border-top: 1px solid var(--border-soft); }
+.pick-name { font-family: var(--font-serif); font-size: 16px; font-weight: 600; color: var(--sfh-navy-900); }
+.pick-name::after { content: " \2192"; color: var(--sfh-gold-500); transition: margin 200ms; }
+.pick:hover .pick-name { color: var(--sfh-navy-500); }
+.pick-note { font-family: var(--font-serif); font-size: 14px; line-height: 1.5; color: var(--fg-3); margin-top: 2px; }
+.disclosure { font-family: var(--font-sans); font-size: 12px; color: var(--fg-3); margin: 0 0 28px; max-width: 72ch; line-height: 1.6; font-style: italic; }
+
 .support-panel { border-left: 3px solid var(--sfh-gold-400); padding: 24px 28px; background: var(--sfh-parchment); max-width: 760px; }
 .support-panel p { font-family: var(--font-serif); font-size: 16px; line-height: 1.7; color: var(--fg-2); margin: 0 0 18px; }
 
@@ -172,6 +183,7 @@ body { margin: 0; background: var(--sfh-cream); }
 @media (max-width: 960px) {
   .options { grid-template-columns: 1fr; max-width: 520px; }
   .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  .picks { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .site-nav { display: none; }
@@ -182,6 +194,7 @@ body { margin: 0; background: var(--sfh-cream); }
   .form-row { grid-template-columns: 1fr; }
   .shop-grid { gap: 12px; }
   .shop-item-name { font-size: 16px; }
+  .pick-group { padding: 22px 20px 14px; }
   .site-footer { padding: 48px 16px; }
   .site-footer a { display: inline-block; margin: 6px 10px; }
 }
@@ -224,7 +237,7 @@ body { margin: 0; background: var(--sfh-cream); }
 <div class="page-hero">
   <span class="eyebrow">Season's Greetings from Santa Fe Hunt</span>
   <h1><svg class="holly"><use href="#holly"/></svg>Give the Gift of the Hunt<svg class="holly"><use href="#holly"/></svg></h1>
-  <p>Looking for something special for the horse lover or hound lover on your list? Give a gift in their name that supports the pack, or pick something from our shop. Every purchase helps the Hunt.</p>
+  <p>Looking for something special for the horse lover or hound lover on your list? Give a gift in their name that supports the pack, pick something from our shop, or browse our gift ideas. Every purchase helps the Hunt.</p>
 </div>
 
 <div class="page-body">
@@ -236,7 +249,7 @@ body { margin: 0; background: var(--sfh-cream); }
     <div class="section-rule"></div>
 
     <div class="body-text">
-      <p>For the person who has everything, give something for the hounds. Each of these gifts goes straight to the care of our pack and our country, and the person you're honoring gets a gift card telling them all about it.</p>
+      <p>For the person who has everything, give something for the hounds, or give them a day in the hunt field. Every one of these gifts supports the Hunt, and the person you're honoring gets a gift card telling them all about it.</p>
     </div>
 
     <div class="options">
@@ -284,6 +297,52 @@ body { margin: 0; background: var(--sfh-cream); }
           <a href="#give" class="btn-gold" data-gift="Name a Coop - $500">Name a Coop &rarr;</a>
         </div>
       </div>
+
+      <div class="option">
+        <img src="./assets/photos/opening-2026-field.jpg" alt="The Santa Fe Hunt field mounted and ready to move off">
+        <div class="option-inner">
+          <div class="option-label">From $75</div>
+          <h3>A Day in the Field</h3>
+          <div class="option-price">$150 <small>Saturday</small></div>
+          <ul>
+            <li>A day membership to hunt with us on a Saturday in the formal season</li>
+            <li>Or give a Tuesday for $75</li>
+            <li>For the rider who's always wanted to try foxhunting</li>
+            <li>For riders comfortable in the saddle for 2–3 hours</li>
+          </ul>
+          <a href="#give" class="btn-gold" data-gift="A Day in the Field - Saturday - $150">Give a Day &rarr;</a>
+        </div>
+      </div>
+
+      <div class="option featured">
+        <img src="./assets/photos/riders-pines.jpg" alt="Riders on horseback among the pines">
+        <div class="option-inner">
+          <div class="option-label">Horse Provided</div>
+          <h3>A Horse for the Day</h3>
+          <div class="option-price">$300</div>
+          <ul>
+            <li>A hunt-ready livery horse for one hunt day</li>
+            <li>No horse, no trailer, no problem</li>
+            <li>Pair it with a Day in the Field for the complete gift</li>
+          </ul>
+          <a href="#give" class="btn-gold" data-gift="A Horse for the Day - $300">Give a Horse &rarr;</a>
+        </div>
+      </div>
+
+      <div class="option">
+        <img src="./assets/photos/staff-line.jpg" alt="Santa Fe Hunt staff mounted in a line">
+        <div class="option-inner">
+          <div class="option-label">Behind the Scenes</div>
+          <h3>Sponsor a Staff Horse</h3>
+          <div class="option-price">Price varies</div>
+          <ul>
+            <li>Helps keep the horses our hunt staff ride fed, shod and sound</li>
+            <li>Sponsor a month, a season, or a particular need</li>
+            <li>We'll work out the details with you</li>
+          </ul>
+          <a href="#give" class="btn-gold" data-gift="Sponsor a Staff Horse - amount to discuss">Sponsor a Staff Horse &rarr;</a>
+        </div>
+      </div>
     </div>
 
     <div class="gift-card-note">
@@ -327,6 +386,63 @@ body { margin: 0; background: var(--sfh-cream); }
     <p class="fine">Shop items are made to order and ship directly to you. Delivery usually takes 1–2 weeks and can run longer during the holiday rush, so order early for Christmas. Running late? Give a gift in their name above. The gift card arrives by email.</p>
   </div>
 
+  <!-- AMAZON PICKS (Associates tag: santafehounds-20) -->
+  <div class="section" id="ideas">
+    <div class="section-eyebrow">Gift Ideas</div>
+    <h2 class="section-heading">For the Hunting People on Your List</h2>
+    <div class="section-rule"></div>
+
+    <div class="body-text">
+      <p>Stumped on what to get the rider, the horse or the hound lover in your life? Here are a few ideas from the hunt field. Each link opens on Amazon.</p>
+    </div>
+    <p class="disclosure">As an Amazon Associate, Santa Fe Hunt earns from qualifying purchases. When you shop through these links, a small part of what you spend supports the Hunt at no extra cost to you.</p>
+
+    <div class="picks">
+      <div class="pick-group">
+        <h3>For the Rider</h3>
+        <a class="pick" href="https://www.amazon.com/s?k=riding+gloves+winter&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Winter Riding Gloves</div><div class="pick-note">For those chilly early meets</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=hunting+flask+leather&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Leather-Bound Flask</div><div class="pick-note">A hunt field tradition, to share at the check</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=equestrian+stock+pin&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Stock Pin</div><div class="pick-note">Every formal hunt outfit needs one, and they're easy to lose</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=boot+jack+riding+boots&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Boot Jack</div><div class="pick-note">For getting tall boots off after a long day</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=equestrian+helmet+bag&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Helmet Bag</div><div class="pick-note">Keeps a good helmet safe in the trailer</div></a>
+      </div>
+
+      <div class="pick-group">
+        <h3>For the Horse</h3>
+        <a class="pick" href="https://www.amazon.com/s?k=horse+fleece+cooler&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Fleece Cooler</div><div class="pick-note">For a hot horse on a cold trailer ride home</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=horse+grooming+kit+tote&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Grooming Kit</div><div class="pick-note">A tote with brushes, curry and comb</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=leather+tack+cleaner+conditioner&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Tack Cleaner &amp; Conditioner</div><div class="pick-note">Every hunting saddle needs it after a muddy day</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=slow+feed+hay+net&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Slow-Feed Hay Net</div><div class="pick-note">For the trailer and the long wait at the meet</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=horse+treats&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Horse Treats</div><div class="pick-note">The gift every horse actually wants</div></a>
+      </div>
+
+      <div class="pick-group">
+        <h3>For the Hound Lover</h3>
+        <a class="pick" href="https://www.amazon.com/s?k=foxhound+art+print&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Foxhound Art Print</div><div class="pick-note">Hunting art for the den or the tack room</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=fox+hunting+christmas+ornament&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Fox &amp; Hound Ornaments</div><div class="pick-note">For a sporting Christmas tree</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=brass+hunting+horn&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Brass Hunting Horn</div><div class="pick-note">For practicing "Gone Away" (the neighbors may not love it)</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=orthopedic+dog+bed+large&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Large Dog Bed</div><div class="pick-note">For the retired hound on the couch at home</div></a>
+      </div>
+
+      <div class="pick-group">
+        <h3>Stocking Stuffers</h3>
+        <a class="pick" href="https://www.amazon.com/s?k=rechargeable+hand+warmers&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Rechargeable Hand Warmers</div><div class="pick-note">For the glove pocket on cold mornings</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=hoof+pick+brush&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Hoof Pick</div><div class="pick-note">You can never have too many</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=equestrian+hair+nets&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Hair Nets</div><div class="pick-note">The other thing you can never have too many of</div></a>
+        <a class="pick" href="https://www.amazon.com/s?k=lip+balm+spf+sport&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">SPF Lip Balm</div><div class="pick-note">Southern California sun, even in January</div></a>
+      </div>
+    </div>
+
+    <div class="pick-group" style="margin-bottom: 20px;">
+      <h3>For the Bookshelf</h3>
+      <a class="pick" href="https://www.amazon.com/s?k=Riding+to+Hounds+in+America+Wadsworth&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Riding to Hounds in America, by William P. Wadsworth</div><div class="pick-note">The classic short guide for new foxhunters</div></a>
+      <a class="pick" href="https://www.amazon.com/s?k=Memoirs+of+a+Fox-Hunting+Man+Sassoon&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Memoirs of a Fox-Hunting Man, by Siegfried Sassoon</div><div class="pick-note">A gentle novel of English hunting country before the First World War</div></a>
+      <a class="pick" href="https://www.amazon.com/s?k=Some+Experiences+of+an+Irish+RM+Somerville+Ross&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">Some Experiences of an Irish R.M., by Somerville &amp; Ross</div><div class="pick-note">Comic stories of hunting in rural Ireland</div></a>
+      <a class="pick" href="https://www.amazon.com/s?k=Rita+Mae+Brown+Sister+Jane+foxhunting+mystery&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">The "Sister" Jane Mysteries, by Rita Mae Brown</div><div class="pick-note">Murder mysteries set in a Virginia hunt, starting with <em>Outfoxed</em></div></a>
+      <a class="pick" href="https://www.amazon.com/s?k=Xenophon+On+Horsemanship&tag=santafehounds-20" target="_blank" rel="sponsored noopener"><div class="pick-name">On Horsemanship, by Xenophon</div><div class="pick-note">Riding advice from ancient Athens that still holds up</div></a>
+    </div>
+  </div>
+
   <!-- WISH LIST -->
   <div class="section" id="wishlist">
     <div class="section-eyebrow">For the Kennels</div>
@@ -348,6 +464,8 @@ body { margin: 0; background: var(--sfh-cream); }
       <li><strong>We'll confirm and send payment details.</strong> Pay by Zelle to <strong>santafehounds@gmail.com</strong> (no fee) or PayPal (a small handling fee applies).</li>
       <li><strong>We send the gift card.</strong> Once payment arrives, we'll email a printable holiday card to you, or straight to the recipient if you'd prefer.</li>
       <li><strong>Need it by Christmas?</strong> Requests received by <strong>Sunday, December 20</strong> get their card before Christmas.</li>
+      <li><strong>Hunt-day gifts are scheduled later.</strong> We'll contact the recipient to choose a hunt day that suits them, and arrange a livery horse through our Livery Liaison.</li>
+      <li><strong>Who can ride?</strong> Hunt days suit riders who are comfortable in the saddle for 2–3 hours. Helmets are required.</li>
       <li><strong>Coops are first come, first served.</strong> There are only five. The Master has final approval of coop names, and the Huntsman chooses which hound wears each collar.</li>
     </ul>
   </div>
@@ -378,6 +496,10 @@ body { margin: 0; background: var(--sfh-cream); }
           <option value="Collar a Hound - $300">Collar a Hound, $300</option>
           <option value="Name a Coop - $500">Name a Coop, $500</option>
           <option value="Coop and Collar - $750">Coop &amp; Collar, $750</option>
+          <option value="A Day in the Field - Saturday - $150">A Day in the Field, Saturday, $150</option>
+          <option value="A Day in the Field - Tuesday - $75">A Day in the Field, Tuesday, $75</option>
+          <option value="A Horse for the Day - $300">A Horse for the Day, $300</option>
+          <option value="Sponsor a Staff Horse - amount to discuss">Sponsor a Staff Horse, amount to discuss</option>
         </select>
       </div>
 
