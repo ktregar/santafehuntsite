@@ -62,6 +62,10 @@
 /meet-payden    /meet-payden.html   200
 /meet-payden/   /meet-payden.html   200
 
+# Holiday gifts (seasonal)
+/holiday-gifts   /holiday-gifts.html  200
+/holiday-gifts/  /holiday-gifts.html  200
+
 # Shop (external Shopify store) — short link used on printed signs
 /shop    https://santa-fe-hunt.myshopify.com  302
 /shop/   https://santa-fe-hunt.myshopify.com  302
