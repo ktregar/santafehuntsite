@@ -6,7 +6,7 @@
 <!--
   Printable holiday gift card (US Letter). Filled in from the URL, e.g.
   holiday-gift-card.html?gift=collar&to=Grandma%20Ruth&from=Jane&msg=Merry%20Christmas!
-  gift = sponsor-1 | sponsor-3 | sponsor-6 | sponsor-12 | collar | coop | coop-collar
+  gift = sponsor-1 | sponsor-3 | sponsor-6 | sponsor-12 | collar | coop | coop-collar | horse | day-sat | day-tue | staff-horse
   Render a PDF with:  powershell -File print\make-gift-card.ps1 -Gift collar -To "Grandma Ruth" -From "Jane" -Message "Merry Christmas!"
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,7 +86,7 @@ body { width: 8.5in; height: 11in; background: #faf6ee; -webkit-print-color-adju
     <div class="eyebrow">A Holiday Gift For</div>
     <h1 class="to" id="to">Recipient Name</h1>
     <div class="rule"><span></span><i></i><span></span></div>
-    <p class="lead">A gift has been made in your honor to the Santa Fe Hunt:</p>
+    <p class="lead" id="lead">A gift has been made in your honor to the Santa Fe Hunt:</p>
     <h2 class="gift-title" id="giftTitle">Gift</h2>
     <img class="photo" id="photo" src="" alt="">
     <p class="desc" id="desc"></p>
@@ -113,12 +113,25 @@ var GIFTS = {
   'coop':       { title: 'A Named Coop at Costo Ranch', photo: 'costo-coops-placed.jpg', pos: 'center 55%',
                   desc: 'One of the new coops at Costo now carries your name, with a small plaque on the coop and a named spot on our map of the country, so the whole field will know it.' },
   'coop-collar':{ title: 'A Named Coop and a Hound’s GPS Collar', photo: 'costo-coops-placed.jpg', pos: 'center 55%',
-                  desc: 'One of the new coops at Costo now carries your name, with a plaque and a named spot on our map, and a GPS tracking collar goes out with one of our hounds to keep them safe.' }
+                  desc: 'One of the new coops at Costo now carries your name, with a plaque and a named spot on our map, and a GPS tracking collar goes out with one of our hounds to keep them safe.' },
+  // Experience gifts: the recipient rides, so the lead line changes.
+  'horse':      { title: 'A Horse for the Day', photo: 'riders-pines.jpg', pos: 'center 50%',
+                  lead: 'You have been given a day in the hunt field with the Santa Fe Hunt:',
+                  desc: 'A hunt-ready livery horse is yours for one day of hunting this season. No horse, no trailer, no problem. To choose your hunt day, email santafehounds@gmail.com and we will match you with a horse. Helmets are required.' },
+  'day-sat':    { title: 'A Saturday in the Field', photo: 'opening-2026-field.jpg', pos: 'center 50%',
+                  lead: 'You have been given a day in the hunt field with the Santa Fe Hunt:',
+                  desc: 'A day membership to hunt with us on a Saturday of your choosing in the formal season. To choose your day, email santafehounds@gmail.com. Helmets are required.' },
+  'day-tue':    { title: 'A Tuesday in the Field', photo: 'opening-2026-field.jpg', pos: 'center 50%',
+                  lead: 'You have been given a day in the hunt field with the Santa Fe Hunt:',
+                  desc: 'A day membership to hunt with us on a Tuesday of your choosing in the formal season. To choose your day, email santafehounds@gmail.com. Helmets are required.' },
+  'staff-horse':{ title: 'A Staff Horse Sponsorship', photo: 'staff-line.jpg', pos: 'center 50%',
+                  desc: 'Your sponsorship helps keep the horses our hunt staff ride fed, shod and sound, so they can carry the huntsman and whippers-in safely across our country all season.' }
 };
 var q = new URLSearchParams(location.search);
 var g = GIFTS[q.get('gift')] || GIFTS['collar'];
 document.getElementById('to').textContent = q.get('to') || 'Recipient Name';
 document.getElementById('giftTitle').textContent = q.get('title') || g.title;
+if (g.lead) document.getElementById('lead').textContent = g.lead;
 var img = document.getElementById('photo');
 img.src = P + g.photo; img.style.objectPosition = g.pos; img.alt = g.title;
 document.getElementById('desc').textContent = g.desc;

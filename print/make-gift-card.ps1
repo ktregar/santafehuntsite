@@ -1,7 +1,7 @@
 # Renders a filled-in holiday gift card to PDF (US Letter) and a PNG preview.
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File print\make-gift-card.ps1 -Gift collar -To "Grandma Ruth" -From "Jane" -Message "Merry Christmas!"
-# Gift: sponsor-1 | sponsor-3 | sponsor-6 | sponsor-12 | collar | coop | coop-collar
+# Gift: sponsor-1 | sponsor-3 | sponsor-6 | sponsor-12 | collar | coop | coop-collar | horse | day-sat | day-tue | staff-horse
 # Optional: -FromLine "From all of us at the barn" replaces the "With love from ..." line.
 # Output: print\gift-cards\<To>-<Gift>.pdf and .png (git-ignored; these hold donors' names).
 param(
