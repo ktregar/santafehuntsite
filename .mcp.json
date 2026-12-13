@@ -2,7 +2,7 @@
   "mcpServers": {
     "mailchimp": {
       "command": "uvx",
-      "args": ["--with", "mcp<2", "mailchimp-mcp"],
+      "args": ["--with", "mcp<2", "--from", "mailchimp-mcp==1.2.0", "python", "-c", "from mailchimp_mcp_server.server import main; main()"],
       "env": {
         "MAILCHIMP_API_KEY": "${MAILCHIMP_API_KEY}"
       }
