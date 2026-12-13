@@ -34,7 +34,7 @@ var HUNT_DAYS = [
   ["2026-12-19", "Costo", ""],
   ["2026-12-26", "Garner Ranch", "Boxing Day"],
   ["2027-01-02", "Costo", ""],
-  ["2027-01-04", "Costo", ""],
+  ["2027-01-05", "Costo", ""],
   ["2027-01-09", "Garner Ranch", ""],
   ["2027-01-18", "Costo", "MLK Day"],
   ["2027-01-23", "Garner Ranch", ""],
